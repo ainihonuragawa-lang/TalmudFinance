@@ -16,22 +16,22 @@ import Layout from "@/layouts/Layout.astro";
 
     <div class="nf-links">
       <a class="nf-card" href="/">
-        <span class="nf-emoji" aria-hidden="true">🏠</span>
+        <svg class="nf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M10 20v-5h4v5"></path></svg>
         <span class="nf-title">トップページ</span>
         <span class="nf-desc">今日の教えと主要指標のまとめ</span>
       </a>
       <a class="nf-card" href="/guides/">
-        <span class="nf-emoji" aria-hidden="true">📖</span>
+        <svg class="nf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg>
         <span class="nf-title">市場の読み方（記事）</span>
         <span class="nf-desc">指数・為替・金利・投資の考え方の解説</span>
       </a>
       <a class="nf-card" href="/market/">
-        <span class="nf-emoji" aria-hidden="true">📊</span>
+        <svg class="nf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"></path><path d="M7 16v-5M12 16V7M17 16v-8"></path></svg>
         <span class="nf-title">マーケット</span>
         <span class="nf-desc">主要指標を一覧で確認</span>
       </a>
       <a class="nf-card" href="/teachings/">
-        <span class="nf-emoji" aria-hidden="true">📜</span>
+        <svg class="nf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7"></path><path d="M7 3.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2"></path><path d="M9.5 8.5h6M9.5 12h6M9.5 15.5h4"></path></svg>
         <span class="nf-title">タルムードの教え</span>
         <span class="nf-desc">古典に学ぶ100の教えと解釈</span>
       </a>
@@ -40,14 +40,36 @@ import Layout from "@/layouts/Layout.astro";
 </Layout>
 
 <style>
+  .not-found {
+    text-align: center;
+    padding-top: 24px;
+  }
+
+  .not-found .brand-kicker {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 1.1rem + 3vw, 2.8rem);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
   .not-found h1 {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .not-found > p {
+    color: var(--text-muted);
+    max-width: 30em;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .nf-links {
     display: grid;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 14px;
+    margin-top: 32px;
+    text-align: left;
   }
 
   @media (min-width: 520px) {
@@ -58,27 +80,34 @@ import Layout from "@/layouts/Layout.astro";
 
   .nf-card {
     background: var(--bg-elevated);
-    border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
-    border-radius: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     color: var(--text);
     display: block;
-    padding: 16px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nf-card:hover {
-    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
     text-decoration: none;
+    transform: translateY(-2px);
   }
 
-  .nf-emoji {
+  .nf-icon {
     display: block;
-    font-size: 1.5rem;
-    margin-bottom: 6px;
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+    margin-bottom: 10px;
   }
 
   .nf-title {
-    color: var(--accent);
+    color: var(--text);
     display: block;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
     font-weight: 700;
     margin-bottom: 4px;
   }

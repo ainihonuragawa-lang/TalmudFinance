@@ -152,83 +152,90 @@ const lastUpdated = now.toLocaleString("ja-JP", {
 
 <style>
   header {
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
   .page-usage {
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: 10px;
-    font-size: 0.9rem;
-    line-height: 1.85;
-    margin: 0 0 16px;
-    padding: 14px 16px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 2;
+    margin: 0 0 24px;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
   }
   .cat-guidance {
-    font-size: 0.92rem;
-    line-height: 1.8;
-    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.9;
+    margin: 0 0 10px;
   }
   .cat-related {
     font-size: 0.86rem;
-    line-height: 1.7;
-    margin: 0 0 10px;
+    line-height: 1.8;
+    margin: 0 0 12px;
   }
   .cat-related-label {
-    background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
-    border-radius: 6px;
-    color: var(--text-muted);
+    background: color-mix(in srgb, var(--accent-soft) 18%, transparent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.75rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
     margin-right: 8px;
-    padding: 2px 8px;
+    padding: 3px 10px;
   }
   .cat-related .sep {
     color: var(--text-muted);
     margin: 0 6px;
   }
   .stale-note {
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
     color: var(--text);
     font-size: 0.82rem;
-    margin: 10px 0 0;
-    padding: 8px 12px;
+    margin: 12px 0 0;
+    padding: 10px 14px;
   }
   section {
-    margin-bottom: 24px;
-    scroll-margin-top: 16px;
+    margin-top: 44px;
   }
   section h2 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+  section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
   }
   .anchor-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 28px;
   }
 
   .anchor-nav a {
-    background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 62%, transparent);
-    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--accent-soft) 55%, transparent);
+    border-radius: 999px;
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    padding: 10px 12px;
-    text-align: center;
+    padding: 7px 16px;
+    transition: background 0.15s ease, color 0.15s ease;
   }
 
   .anchor-nav a:hover {
     background: var(--accent);
-    color: var(--bg);
+    border-color: var(--accent);
+    color: var(--bg-elevated);
     text-decoration: none;
-  }
-
-  @media (min-width: 560px) {
-    .anchor-nav {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 </style>
