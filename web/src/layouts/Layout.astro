@@ -4,7 +4,7 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
-  currentTab?: "today" | "market" | "guides" | "teachings";
+  currentTab?: "today" | "market" | "guides" | "teachings" | "start";
   /**
    * 検索インデックスから外すページで true にする。
    * robots.txt では Disallow せず（クローラが noindex を読めなくなるため）、
@@ -85,7 +85,7 @@ const organizationLd = {
           <a href={base} class={currentTab === "today" ? "active" : ""}>今日</a>
           <a href={`${base}guides/`} class={currentTab === "guides" ? "active" : ""}>記事</a>
           <a href={`${base}teachings/`} class={currentTab === "teachings" ? "active" : ""}>教え</a>
-          <a href={`${base}start/`}>はじめての方へ</a>
+          <a href={`${base}start/`} class={currentTab === "start" ? "active" : ""}>はじめての方へ</a>
         </nav>
       </div>
     </header>

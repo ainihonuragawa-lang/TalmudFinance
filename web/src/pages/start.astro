@@ -16,7 +16,7 @@ const steps: {
   items: { slug: string; note: string }[];
 }[] = [
   {
-    title: "ステップ1　市場の全体像をつかむ",
+    title: "市場の全体像をつかむ",
     lead:
       "最初に必要なのは、個別の予想ではなく、見る対象と順番を決めることです。株価・為替・金利という三つの柱が、それぞれ何を表しているのかを押さえます。ここを飛ばすと、あとの記事がどれも「知らない用語の説明」に見えてしまいます。",
     items: [
@@ -39,7 +39,7 @@ const steps: {
     ],
   },
   {
-    title: "ステップ2　数字どうしの関係を読む",
+    title: "数字どうしの関係を読む",
     lead:
       "個々の指標が分かってきたら、次は組み合わせです。市場のニュースが分かりにくいのは、たいてい一つの数字ではなく複数の力が同時に働いているからです。ここでは、関係として読む練習と、相場が巡るものであるという前提を身につけます。",
     items: [
@@ -58,7 +58,7 @@ const steps: {
     ],
   },
   {
-    title: "ステップ3　自分の側の設計を決める",
+    title: "自分の側の設計を決める",
     lead:
       "市場の見方が一通りそろったら、視線を自分に向けます。相場は誰の都合にも合わせてくれませんが、どれだけのリスクを取るか、何をいつまでに増やすかは自分で決められます。この段が、実際にいちばん効きます。",
     items: [
@@ -85,7 +85,7 @@ const steps: {
     ],
   },
   {
-    title: "ステップ4　判断のクセと向き合う",
+    title: "判断のクセと向き合う",
     lead:
       "最後は、知識ではなく態度の話です。市場について学んだことは、下落した日にそれを思い出せなければ働きません。心理のクセを知り、意志ではなく仕組みで対処する。この段でタルムードの視点が実務に接続します。",
     items: [
@@ -143,12 +143,13 @@ const noteLinks = teachingNotes.flatMap((n) => {
 <Layout
   title="はじめての方へ ― このサイトの歩き方 | 賢者の金融市場"
   description={`「賢者の金融市場」の使い方と、投資をこれから学ぶ方に向けた読む順序の提案。市場の全体像から数字の関係、自分のリスク設計、判断のクセまで、記事${guides.length}本と教えの解説${noteLinks.length}ページをステップ順にたどれます。`}
+  currentTab="start"
 >
   <article class="policy-page">
     <p class="brand-kicker">はじめての方へ</p>
     <h1>このサイトの歩き方</h1>
 
-    <p>
+    <p class="start-lead">
       「賢者の金融市場」へようこそ。このページは、はじめて訪れた方が
       「どこから読めばよいか」で迷わないための案内です。
       サイトには記事{guides.length}本と、タルムードなど古典の教えの解説{noteLinks.length}ページがありますが、
@@ -186,9 +187,12 @@ const noteLinks = teachingNotes.flatMap((n) => {
         すでに知っている項目は飛ばして構いません。各記事は約9分の読み物です。
       </p>
 
-      {resolvedSteps.map((step) => (
+      {resolvedSteps.map((step, i) => (
         <div class="step-block">
-          <h3>{step.title}</h3>
+          <div class="step-head">
+            <span class="step-no" aria-hidden="true"><small>STEP</small>{i + 1}</span>
+            <h3><span class="visually-hidden">ステップ{i + 1}　</span>{step.title}</h3>
+          </div>
           <p class="step-lead">{step.lead}</p>
           <ol class="step-list">
             {step.items.map((item) => (
@@ -202,8 +206,11 @@ const noteLinks = teachingNotes.flatMap((n) => {
       ))}
 
       {remainingGuides.length > 0 && (
-        <div class="step-block">
-          <h3>そのほかの記事</h3>
+        <div class="step-block step-extra">
+          <div class="step-head">
+            <span class="step-no" aria-hidden="true"><small>MORE</small>＋</span>
+            <h3>そのほかの記事</h3>
+          </div>
           <p class="step-lead">
             上の順序に含めていない記事です。興味のあるところから読んでください。
           </p>
@@ -227,7 +234,7 @@ const noteLinks = teachingNotes.flatMap((n) => {
       </p>
       <ul class="theme-counts">
         {themeCounts.map((t) => (
-          <li><strong>{t.category}</strong>（全{t.count}本）</li>
+          <li><strong>{t.category}</strong><span>全{t.count}本</span></li>
         ))}
       </ul>
       <p>
@@ -265,8 +272,11 @@ const noteLinks = teachingNotes.flatMap((n) => {
       <ul class="note-list">
         {noteLinks.map((n) => (
           <li>
-            <a href={`/teachings/${n.slug}/`}>{n.lesson}</a>
-            <span class="muted">「{n.teaching}」— {n.source}</span>
+            <a href={`/teachings/${n.slug}/`}>
+              <span class="note-lesson">{n.lesson}</span>
+              <span class="note-quote">「{n.teaching}」</span>
+              <span class="note-source">— {n.source}</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -311,95 +321,255 @@ const noteLinks = teachingNotes.flatMap((n) => {
       </p>
     </aside>
 
-    <p class="back-link">
-      <a href="/guides/">記事の一覧へ</a>
-      <span aria-hidden="true">／</span>
+    <p class="back-link start-buttons">
+      <a class="primary" href="/guides/">記事の一覧へ</a>
       <a href="/teachings/">教えの一覧へ</a>
-      <span aria-hidden="true">／</span>
       <a href="/">トップページへ</a>
     </p>
   </article>
 </Layout>
 
 <style>
+  .start-lead {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 2;
+    margin: 20px 0 8px;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  /* ステップ: 番号バッジ付きのカード */
   .step-block {
     background: var(--bg-elevated);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: 12px;
-    margin-top: 18px;
-    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+    padding: 22px 22px 18px;
   }
 
-  .step-block h3 {
-    font-size: 1.08rem;
-    margin-bottom: 8px;
+  .step-extra {
+    background: var(--surface-2);
+    box-shadow: none;
   }
 
-  .step-lead {
-    line-height: 1.85;
-    margin: 0 0 12px;
-  }
-
-  .step-list {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-
-  .step-list li {
-    line-height: 1.7;
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     margin-bottom: 12px;
   }
 
+  .step-no {
+    flex-shrink: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink-card);
+    border: 1px solid rgba(201, 162, 74, 0.5);
+    color: #E2C077;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .step-no small {
+    font-family: var(--font-sans);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 3px;
+    color: rgba(243, 234, 211, 0.75);
+  }
+
+  .step-block h3 {
+    color: var(--text);
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .step-lead {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin: 0 0 14px;
+  }
+
+  .step-list {
+    list-style: none;
+    counter-reset: step-item;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step-list li {
+    counter-increment: step-item;
+    position: relative;
+    border-top: 1px solid var(--line);
+    line-height: 1.7;
+    padding: 12px 0 12px 34px;
+  }
+
+  .step-list li::before {
+    content: counter(step-item);
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+  }
+
   .step-list li:last-child {
-    margin-bottom: 0;
+    padding-bottom: 0;
   }
 
   .step-list a {
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-weight: 700;
   }
 
   .step-list .muted {
     display: block;
+    margin-top: 2px;
   }
 
+  /* テーマの本数 */
   .theme-counts {
-    margin: 0 0 12px;
-    padding-left: 1.2rem;
-  }
-
-  .theme-counts li {
-    line-height: 1.8;
-  }
-
-  .note-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
     list-style: none;
-    margin: 14px 0 0;
+    margin: 4px 0 20px;
     padding: 0;
   }
 
-  .note-list li {
-    border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    line-height: 1.7;
-    margin-bottom: 10px;
-    padding-left: 12px;
+  .theme-counts li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .theme-counts strong {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+  }
+
+  .theme-counts span {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* 教えの解説ページ（教え一覧と同じカード） */
+  .note-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
   }
 
   .note-list a {
-    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    padding: 14px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .note-list .muted {
-    display: block;
+  .note-list a:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .note-lesson {
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .note-quote {
+    font-family: var(--font-serif);
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .note-source {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    margin-top: auto;
   }
 
   .note-more {
     font-size: 0.88rem;
-    margin: 12px 0 0;
+    margin: 14px 0 0;
     text-align: right;
   }
 
-  .back-link span {
-    color: var(--text-muted);
-    margin: 0 6px;
+  /* 末尾のボタン */
+  .start-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .start-buttons a {
+    border: 1px solid color-mix(in srgb, var(--accent-soft) 60%, transparent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 9px 18px;
+  }
+
+  .start-buttons a:hover {
+    text-decoration: none;
+    background: color-mix(in srgb, var(--accent-soft) 14%, transparent);
+  }
+
+  .start-buttons a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-elevated);
+  }
+
+  .start-buttons a.primary:hover {
+    filter: brightness(1.08);
   }
 </style>
