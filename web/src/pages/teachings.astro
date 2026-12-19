@@ -27,13 +27,14 @@ const noteLinks = teachingNotes.map((n) => {
   description="タルムードなどユダヤ古典に由来する100の教えと、その金融・投資的な解釈を一覧で。足るを知る、分散、学び続ける姿勢など。10件には個別の解説ページを用意しています。"
   currentTab="teachings"
 >
-  <header>
+  <header class="page-header">
+    <p class="brand-kicker">古典に学ぶ</p>
     <h1>タルムードの教え</h1>
-    <p class="muted">{teachings.length}件の教え（うち{noteLinks.length}件に解説ページあり）</p>
+    <p class="page-lead">{teachings.length}件の教え（うち{noteLinks.length}件に解説ページあり）</p>
   </header>
 
   <section class="notes-guide">
-    <p class="notes-kicker">解説付きの教え {noteLinks.length}件</p>
+    <h2 class="section-title">解説付きの教え {noteLinks.length}件</h2>
     <p class="notes-intro">
       とくに投資や市場観察と関わりの深い教えについては、現代語での読み解き、市場・投資への応用、
       誤読しやすい点をまとめた個別の解説ページを用意しています。
@@ -42,14 +43,17 @@ const noteLinks = teachingNotes.map((n) => {
     <ul class="notes-list">
       {noteLinks.map((n) => (
         <li>
-          <a href={`/teachings/${n.slug}/`}>{n.lesson}</a>
-          <span class="muted">「{n.teaching}」— {n.source}</span>
+          <a href={`/teachings/${n.slug}/`}>
+            <span class="note-lesson">{n.lesson}</span>
+            <span class="note-quote">「{n.teaching}」</span>
+            <span class="note-source">— {n.source}</span>
+          </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <h2 class="all-heading">すべての教え</h2>
+  <h2 class="section-title all-heading">すべての教え</h2>
 
   <div class="list">
     {teachings.map((t) => (
@@ -59,55 +63,102 @@ const noteLinks = teachingNotes.map((n) => {
 </Layout>
 
 <style>
-  .notes-guide {
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    border-radius: 12px;
-    margin: 18px 0 24px;
-    padding: 16px 18px;
+  .page-header {
+    margin-bottom: 28px;
   }
 
-  .notes-kicker {
-    color: var(--accent);
-    font-size: 0.92rem;
-    font-weight: 700;
-    margin: 0 0 8px;
+  .page-header h1 {
+    margin-bottom: 8px;
+  }
+
+  .page-lead {
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    margin: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .notes-guide {
+    margin: 0 0 48px;
   }
 
   .notes-intro {
-    line-height: 1.8;
-    margin: 0 0 12px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin: 0 0 18px;
   }
 
   .notes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .notes-list li {
-    border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    line-height: 1.7;
-    margin-bottom: 10px;
-    padding-left: 12px;
-  }
-
   .notes-list a {
-    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    padding: 14px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .notes-list .muted {
-    display: block;
+  .notes-list a:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .note-lesson {
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .note-quote {
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+
+  .note-source {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    margin-top: auto;
   }
 
   .all-heading {
-    font-size: 1.2rem;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
 
   .list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 </style>

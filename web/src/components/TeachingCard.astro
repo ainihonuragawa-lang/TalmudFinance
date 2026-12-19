@@ -18,16 +18,21 @@ const today = new Date();
 const dateStr = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
 ---
 
-<article class={`card ${featured ? "featured" : ""}`}>
+<article class={`card ${featured ? "featured" : "teaching-item"}`}>
   {showDate && <div class="muted">{dateStr}</div>}
   {featured && <h2>今日のタルムード</h2>}
-  {!featured && <div class="muted">#{teaching.id} {teaching.lesson}</div>}
+  {!featured && (
+    <div class="item-head">
+      <span class="item-no">No.{teaching.id}</span>
+      <h3 class="item-lesson">{teaching.lesson}</h3>
+    </div>
+  )}
   <p class="teaching">「{teaching.teaching}」</p>
   <p class="source">— {teaching.source}</p>
   {featured && <hr />}
-  <p><strong>{featured ? "本日の教訓" : ""}: {teaching.lesson}</strong></p>
+  {featured && <p><strong>本日の教訓: {teaching.lesson}</strong></p>}
   {featured && <p><strong>金融視点での解釈</strong></p>}
-  <p>{teaching.financial_interpretation}</p>
+  <p class={featured ? "" : "interpretation"}>{teaching.financial_interpretation}</p>
   {noteSlug && (
     <p class="note-link">
       <a href={`/teachings/${noteSlug}/`}>この教えを詳しく読む →</a>
@@ -58,5 +63,49 @@ const dateStr = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getD
   }
   .note-link a {
     color: var(--accent);
+  }
+
+  /* 一覧用のカード */
+  .item-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .item-no {
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+  .item-lesson {
+    color: var(--text);
+    font-size: 1.12rem;
+    margin: 0;
+  }
+  .teaching-item .teaching {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    border-left: 2px solid var(--accent-soft);
+    padding-left: 14px;
+    margin: 0 0 6px;
+  }
+  .teaching-item .source {
+    color: var(--text-muted);
+    opacity: 1;
+    padding-left: 16px;
+  }
+  .interpretation {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.9;
+    margin: 0;
+  }
+  .teaching-item .note-link {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
   }
 </style>
