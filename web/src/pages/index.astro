@@ -219,43 +219,61 @@ const summary = summarySymbols
 </Layout>
 
 <style>
+  /* ヒーロー: 静かな見開きの扉のように */
   .brand-header {
-    margin-bottom: 18px;
+    text-align: center;
+    padding: 28px 8px 36px;
+    margin-bottom: 8px;
   }
 
-  .brand-kicker {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin: 0 0 2px;
+  .brand-header .brand-kicker::after {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
   }
 
   .brand-header h1 {
-    font-size: 2rem;
-    letter-spacing: 0;
-    margin-bottom: 4px;
+    font-size: clamp(2.1rem, 1.5rem + 3vw, 3rem);
+    letter-spacing: 0.14em;
+    margin: 6px 0 14px;
   }
 
   .brand-subtitle {
-    color: var(--text);
-    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    line-height: 1.9;
+    margin: 0 auto;
+    max-width: 30em;
+  }
+
+  .brand-header::after {
+    content: "◆";
+    display: block;
+    margin-top: 22px;
+    color: var(--accent-soft);
+    font-size: 0.7rem;
+    letter-spacing: 1.2em;
+    text-indent: 1.2em;
   }
 
   .intro-section {
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     margin: 0 0 26px;
-    padding: 16px 18px;
+    padding: 24px 24px 20px;
   }
 
   .intro-section h2 {
     font-size: 1.2rem;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .intro-section p {
-    line-height: 1.85;
+    line-height: 1.95;
     margin: 0 0 12px;
   }
 
@@ -279,26 +297,35 @@ const summary = summarySymbols
     margin: 0 0 6px;
   }
 
+  .themes-section > h2,
+  .teachings-section > h2,
+  .market-section > h2 {
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+
   .theme-block {
-    border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    margin-top: 22px;
-    padding-top: 16px;
+    margin-top: 34px;
+    padding-top: 0;
   }
 
   .theme-block h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 1.12rem;
     margin-bottom: 8px;
   }
 
-  /* カード見出しは h4（h2 セクション > h3 テーマ > h4 記事）。
-     global.css の .guide-card h3 と同じ見た目にそろえる。 */
-  .guide-card h4 {
-    color: var(--accent);
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.45;
-    margin: 0 0 6px;
+  .theme-block h3::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
   }
+
+  /* カード見出しは h4（h2 セクション > h3 テーマ > h4 記事）。
+     見た目は global.css の .guide-card h4 にそろえる。 */
 
   .theme-lead {
     line-height: 1.85;
@@ -312,9 +339,9 @@ const summary = summarySymbols
   }
 
   .teachings-section {
-    border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    margin-top: 30px;
-    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding-top: 32px;
   }
 
   .teachings-section p {
@@ -328,14 +355,18 @@ const summary = summarySymbols
   }
 
   .teaching-links li {
-    border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
     line-height: 1.7;
     margin-bottom: 10px;
-    padding-left: 12px;
+    padding: 12px 16px;
   }
 
   .teaching-links a {
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-weight: 700;
   }
 
   .teaching-links .muted {
@@ -349,11 +380,28 @@ const summary = summarySymbols
   }
 
   .start-cta {
-    background: var(--bg-elevated);
-    border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
-    border-radius: 12px;
-    margin: 30px 0 8px;
-    padding: 16px 18px;
+    background:
+      radial-gradient(500px 200px at 0% 0%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%),
+      var(--bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, transparent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 48px 0 8px;
+    padding: 24px 24px 22px;
+  }
+
+  .start-link a {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg-elevated);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 0.92rem;
+  }
+
+  .start-link a:hover {
+    text-decoration: none;
+    filter: brightness(1.08);
   }
 
   .start-cta h2 {
@@ -375,9 +423,9 @@ const summary = summarySymbols
   }
 
   .market-section {
-    border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    margin-top: 32px;
-    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding-top: 32px;
   }
 
   .market-note {

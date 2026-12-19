@@ -207,37 +207,52 @@ const breadcrumbLd = {
 
   .article-meta {
     margin-top: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
   }
 
   .article-lead {
-    font-size: 1.02rem;
-    line-height: 1.9;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 2;
+    margin: 24px 0;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
   }
 
   /* 目次 */
   .toc {
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin: 20px 0 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin: 28px 0 8px;
   }
 
   .toc-title {
     color: var(--accent);
+    font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 0.92rem;
-    margin: 0 0 8px;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    margin: 0 0 10px;
   }
 
   .toc ol {
     margin: 0;
-    padding-left: 1.3rem;
+    padding-left: 1.4rem;
   }
 
   .toc li {
-    margin-bottom: 5px;
-    line-height: 1.6;
+    margin-bottom: 6px;
+    line-height: 1.65;
+    font-size: 0.95rem;
+  }
+
+  .toc li::marker {
+    color: var(--accent-soft);
+    font-weight: 700;
   }
 
   .toc a {
@@ -252,7 +267,14 @@ const breadcrumbLd = {
 
   /* 図表 */
   .data-figure {
-    margin: 20px 0;
+    margin: 28px 0;
+  }
+
+  .table-scroll {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
   }
 
   .table-scroll {
@@ -269,15 +291,19 @@ const breadcrumbLd = {
 
   .data-figure th,
   .data-figure td {
-    border: 1px solid color-mix(in srgb, var(--ink-light) 50%, transparent);
-    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
     text-align: left;
     line-height: 1.6;
     vertical-align: top;
   }
 
+  .data-figure tbody tr:last-child td {
+    border-bottom: none;
+  }
+
   .data-figure thead th {
-    background: color-mix(in srgb, var(--accent) 16%, var(--bg-elevated));
+    background: color-mix(in srgb, var(--accent-soft) 16%, var(--bg-elevated));
     color: var(--text);
     font-weight: 700;
   }
@@ -287,10 +313,11 @@ const breadcrumbLd = {
   }
 
   .data-figure .svg-wrap {
-    background: color-mix(in srgb, var(--accent) 5%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-    border-radius: 10px;
-    padding: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
   }
 
   .data-figure :global(svg) {
@@ -360,11 +387,11 @@ const breadcrumbLd = {
 
   /* サイト内リンク（教えの個別ページなど） */
   .inline-links {
-    background: color-mix(in srgb, var(--accent) 7%, var(--bg-elevated));
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    border-radius: 10px;
-    margin: 18px 0;
-    padding: 14px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 24px 0;
+    padding: 18px 20px;
   }
 
   .inline-links-title {
@@ -390,9 +417,9 @@ const breadcrumbLd = {
   }
 
   .related {
-    border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    margin-top: 28px;
-    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding-top: 24px;
   }
 
   .related h2 {

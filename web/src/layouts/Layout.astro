@@ -57,7 +57,8 @@ const organizationLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#22201C" />
+    <meta name="theme-color" content="#F5EEDD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1814" media="(prefers-color-scheme: dark)" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
@@ -74,11 +75,26 @@ const organizationLd = {
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5692505287904140" crossorigin="anonymous"></script>
   </head>
   <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-logo" href={base}>
+          <img src={`${base}favicon.svg`} alt="" width="30" height="30" />
+          <span>賢者の金融市場</span>
+        </a>
+        <nav class="site-nav" aria-label="メインメニュー">
+          <a href={base} class={currentTab === "today" ? "active" : ""}>今日</a>
+          <a href={`${base}guides/`} class={currentTab === "guides" ? "active" : ""}>記事</a>
+          <a href={`${base}teachings/`} class={currentTab === "teachings" ? "active" : ""}>教え</a>
+          <a href={`${base}start/`}>はじめての方へ</a>
+        </nav>
+      </div>
+    </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="footer-brand">賢者の金融市場</div>
+      <p class="footer-tagline">古代の知恵と市場の数字を、落ち着いて読むために。</p>
       <nav aria-label="サイト情報">
         <a href={`${base}about/`}>このサイトについて</a>
         <a href={`${base}guides/`}>市場の読み方</a>
@@ -89,10 +105,19 @@ const organizationLd = {
       <p class="footer-operator">運営者：<a href={`${base}about/`}>AI日本の裏側</a></p>
       <p>学習・情報提供を目的としたサイトです。投資助言ではありません。</p>
     </footer>
-    <nav class="tab-nav">
-      <a href={base} class={currentTab === "today" ? "active" : ""}>今日</a>
-      <a href={`${base}guides/`} class={currentTab === "guides" ? "active" : ""}>記事</a>
-      <a href={`${base}teachings/`} class={currentTab === "teachings" ? "active" : ""}>教え</a>
+    <nav class="tab-nav" aria-label="タブメニュー">
+      <a href={base} class={currentTab === "today" ? "active" : ""}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg>
+        今日
+      </a>
+      <a href={`${base}guides/`} class={currentTab === "guides" ? "active" : ""}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg>
+        記事
+      </a>
+      <a href={`${base}teachings/`} class={currentTab === "teachings" ? "active" : ""}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7"></path><path d="M7 3.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2"></path><path d="M9.5 8.5h6M9.5 12h6M9.5 15.5h4"></path></svg>
+        教え
+      </a>
     </nav>
   </body>
 </html>
