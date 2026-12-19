@@ -209,11 +209,17 @@ const youtubeUrl = "https://www.youtube.com/@AI%E6%97%A5%E6%9C%AC%E3%81%AE%E8%A3
   /* 表示している情報 */
   .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  @media (max-width: 480px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .info-grid li {
