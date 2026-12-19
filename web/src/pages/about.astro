@@ -1,5 +1,7 @@
 ﻿---
 import Layout from "@/layouts/Layout.astro";
+
+const youtubeUrl = "https://www.youtube.com/@AI%E6%97%A5%E6%9C%AC%E3%81%AE%E8%A3%8F%E5%81%B4";
 ---
 
 <Layout
@@ -7,105 +9,245 @@ import Layout from "@/layouts/Layout.astro";
   description="「賢者の金融市場」の運営者情報・目的・編集方針。個人投資家/開発者『AI日本の裏側』が運営する、投資助言ではない学習サイトです。"
 >
   <article class="policy-page">
+    <p class="brand-kicker">運営者と方針</p>
     <h1>このサイトについて</h1>
-    <p>
-      「賢者の金融市場」は、古代ユダヤの知恵と現代の市場データを並べて読み、
-      毎日の相場を落ち着いて眺めるための学習サイトです。
-    </p>
-    <p>
-      日経平均、米国株、為替、暗号資産、商品、金利などの主要指標を一覧しながら、
-      その日のタルムード由来の教えを1つ表示します。
-    </p>
-
-    <h2>運営者について</h2>
-    <div class="author-card">
-      <p class="author-name">運営者：AI日本の裏側</p>
+    <div class="about-lead">
       <p>
-        個人でコンテンツ制作とWeb開発を行っています。YouTubeチャンネル
-        <a href="https://www.youtube.com/@AI%E6%97%A5%E6%9C%AC%E3%81%AE%E8%A3%8F%E5%81%B4" target="_blank" rel="noopener noreferrer">「AI日本の裏側」</a>
-        を運営するかたわら、<a href="https://ainihonuragawa.com/" target="_blank" rel="noopener noreferrer">ainihonuragawa.com</a>
-        やこの「賢者の金融市場」（talmudfinance.com）といったWebアプリ・サイトを、企画から制作・運営まで一人で手がけています。
+        「賢者の金融市場」は、古代ユダヤの知恵と現代の市場データを並べて読み、
+        毎日の相場を落ち着いて眺めるための学習サイトです。
       </p>
       <p>
-        金融の資格を持つ専門アドバイザーではなく、一人の個人投資家であり開発者です。
-        自分自身が相場を学ぶ過程で整理してきた「落ち着いて市場を眺めるための見方や手順」を、
-        同じように学びたい方へ向けて言葉にしています。だからこそ本サイトでは、特定銘柄の推奨や
-        断定的な予想は行わず、投資助言ではなく学習・情報提供に徹する方針をとっています。
-      </p>
-      <p class="author-links">
-        <a href="https://www.youtube.com/@AI%E6%97%A5%E6%9C%AC%E3%81%AE%E8%A3%8F%E5%81%B4" target="_blank" rel="noopener noreferrer">YouTube「AI日本の裏側」</a>
-        <span aria-hidden="true">／</span>
-        <a href="https://ainihonuragawa.com/" target="_blank" rel="noopener noreferrer">ainihonuragawa.com</a>
-        <span aria-hidden="true">／</span>
-        <a href="mailto:ai.nihon.uragawa@gmail.com">お問い合わせ</a>
+        日経平均、米国株、為替、暗号資産、商品、金利などの主要指標を一覧しながら、
+        その日のタルムード由来の教えを1つ表示します。
       </p>
     </div>
 
-    <h2>目的</h2>
-    <p>
-      本サイトの目的は、短期的な売買判断を促すことではなく、
-      市場の変化を観察し、長期的な学びや自制につなげることです。
-    </p>
+    <section class="article-section">
+      <h2>運営者について</h2>
+      <div class="author-card">
+        <div class="author-head">
+          <img src="/favicon.svg" alt="" width="56" height="56" />
+          <div>
+            <p class="author-role">運営者</p>
+            <p class="author-name">AI日本の裏側</p>
+          </div>
+        </div>
+        <p>
+          個人でコンテンツ制作とWeb開発を行っています。YouTubeチャンネル
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">「AI日本の裏側」</a>
+          を運営するかたわら、<a href="https://ainihonuragawa.com/" target="_blank" rel="noopener noreferrer">ainihonuragawa.com</a>
+          やこの「賢者の金融市場」（talmudfinance.com）といったWebアプリ・サイトを、企画から制作・運営まで一人で手がけています。
+        </p>
+        <p>
+          金融の資格を持つ専門アドバイザーではなく、一人の個人投資家であり開発者です。
+          自分自身が相場を学ぶ過程で整理してきた「落ち着いて市場を眺めるための見方や手順」を、
+          同じように学びたい方へ向けて言葉にしています。だからこそ本サイトでは、特定銘柄の推奨や
+          断定的な予想は行わず、投資助言ではなく学習・情報提供に徹する方針をとっています。
+        </p>
+        <p class="author-links">
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube「AI日本の裏側」</a>
+          <a href="https://ainihonuragawa.com/" target="_blank" rel="noopener noreferrer">ainihonuragawa.com</a>
+          <a href="mailto:ai.nihon.uragawa@gmail.com">お問い合わせ</a>
+        </p>
+      </div>
+    </section>
 
-    <h2>表示している情報</h2>
-    <ul>
-      <li>主要な市場指標の価格と前日比</li>
-      <li>ルールベースの市況メモ</li>
-      <li>タルムードの教えと金融視点での解釈</li>
-      <li>市場を読むための独自の学習記事</li>
-    </ul>
+    <section class="article-section">
+      <h2>目的</h2>
+      <p>
+        本サイトの目的は、短期的な売買判断を促すことではなく、
+        市場の変化を観察し、長期的な学びや自制につなげることです。
+      </p>
+    </section>
 
-    <h2>独自コンテンツについて</h2>
-    <p>
-      本サイトでは、取得した市場データをそのまま並べるだけではなく、
-      個人投資家が相場を落ち着いて観察するための見方や確認手順を文章化しています。
-      <a href="/guides/">市場の読み方</a> では、金利と為替の関係、リスク管理、
-      タルムード的思考を使った市場観察など、運営者が独自に整理した学習記事を掲載しています。
-    </p>
+    <section class="article-section">
+      <h2>表示している情報</h2>
+      <ul class="info-grid">
+        <li>主要な市場指標の価格と前日比</li>
+        <li>ルールベースの市況メモ</li>
+        <li>タルムードの教えと金融視点での解釈</li>
+        <li>市場を読むための独自の学習記事</li>
+      </ul>
+    </section>
 
-    <h2>編集方針</h2>
-    <p>
-      記事は、短期的な値動きの予想や特定銘柄の推奨ではなく、相場を継続して学ぶための視点を重視します。
-      市場データは日々変化するため、断定的な表現を避け、複数の見方を併記することを基本にしています。
-    </p>
-    <p>
-      投資判断につながる内容については、必ず一般的な情報提供として記載し、
-      個別の売買、保有、解約を促す表現は使用しません。
-    </p>
+    <section class="article-section">
+      <h2>独自コンテンツについて</h2>
+      <p>
+        本サイトでは、取得した市場データをそのまま並べるだけではなく、
+        個人投資家が相場を落ち着いて観察するための見方や確認手順を文章化しています。
+        <a href="/guides/">市場の読み方</a> では、金利と為替の関係、リスク管理、
+        タルムード的思考を使った市場観察など、運営者が独自に整理した学習記事を掲載しています。
+      </p>
+    </section>
 
-    <h2>データの扱い</h2>
-    <p>
-      市場データは外部サービスから取得した値をもとに表示しています。
-      表示には遅延、欠損、取得失敗が起こる場合があります。
-      重要な判断を行う場合は、証券会社、取引所、各指数提供元などの公式情報も確認してください。
-    </p>
+    <section class="article-section">
+      <h2>編集方針</h2>
+      <p>
+        記事は、短期的な値動きの予想や特定銘柄の推奨ではなく、相場を継続して学ぶための視点を重視します。
+        市場データは日々変化するため、断定的な表現を避け、複数の見方を併記することを基本にしています。
+      </p>
+      <p>
+        投資判断につながる内容については、必ず一般的な情報提供として記載し、
+        個別の売買、保有、解約を促す表現は使用しません。
+      </p>
+    </section>
 
-    <h2>運営方針</h2>
-    <p>
-      収益化を行う場合でも、利用体験を妨げない控えめな広告配置を基本方針とします。
-      投資助言と誤解される表現や、広告クリックを促す表現は使用しません。
+    <section class="article-section">
+      <h2>データの扱い</h2>
+      <p>
+        市場データは外部サービスから取得した値をもとに表示しています。
+        表示には遅延、欠損、取得失敗が起こる場合があります。
+        重要な判断を行う場合は、証券会社、取引所、各指数提供元などの公式情報も確認してください。
+      </p>
+    </section>
+
+    <section class="article-section">
+      <h2>運営方針</h2>
+      <p>
+        収益化を行う場合でも、利用体験を妨げない控えめな広告配置を基本方針とします。
+        投資助言と誤解される表現や、広告クリックを促す表現は使用しません。
+      </p>
+    </section>
+
+    <p class="back-link about-buttons">
+      <a class="primary" href="/start/">はじめての方へ</a>
+      <a href="/guides/">記事の一覧へ</a>
+      <a href="/teachings/">教えの一覧へ</a>
     </p>
   </article>
 </Layout>
 
 <style>
+  .about-lead {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 2;
+    margin: 20px 0 8px;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  .about-lead p {
+    margin: 0 0 0.6em;
+  }
+
+  .about-lead p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 運営者カード */
   .author-card {
-    background: var(--bg-elevated);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: 12px;
-    padding: 16px;
-    margin: 8px 0 4px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(500px 200px at 100% 0%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%),
+      var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 24px 20px;
+    margin: 4px 0;
   }
-  .author-name {
+
+  .author-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .author-head img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-soft);
+    box-shadow: var(--shadow);
+  }
+
+  .author-role {
+    color: var(--accent);
+    font-size: 0.75rem;
     font-weight: 700;
-    margin: 0 0 8px;
+    letter-spacing: 0.16em;
+    margin: 0 0 2px;
   }
+
+  .author-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    margin: 0;
+  }
+
   .author-links {
-    font-size: 0.9rem;
-    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
   }
-  .author-links span {
-    color: var(--text-muted);
-    margin: 0 4px;
+
+  .author-links a,
+  .about-buttons a {
+    border: 1px solid color-mix(in srgb, var(--accent-soft) 60%, transparent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 7px 16px;
+  }
+
+  .author-links a:hover,
+  .about-buttons a:hover {
+    text-decoration: none;
+    background: color-mix(in srgb, var(--accent-soft) 14%, transparent);
+  }
+
+  /* 表示している情報 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .info-grid li {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    padding: 14px 16px;
+  }
+
+  /* 末尾のボタン */
+  .about-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .about-buttons a {
+    font-size: 0.9rem;
+    padding: 9px 18px;
+  }
+
+  .about-buttons a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-elevated);
+  }
+
+  .about-buttons a.primary:hover {
+    background: var(--accent);
+    filter: brightness(1.08);
   }
 </style>
