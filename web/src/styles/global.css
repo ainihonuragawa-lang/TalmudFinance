@@ -321,7 +321,7 @@ hr {
 .card.featured::before {
   content: "“";
   position: absolute;
-  top: -28px;
+  top: -4px;
   right: 18px;
   font-family: var(--font-serif);
   font-size: 9rem;
