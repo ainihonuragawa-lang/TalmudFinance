@@ -1,0 +1,47 @@
+[
+  {
+    "id": "qjRVUFPJVoQ",
+    "url": "https://www.youtube.com/watch?v=qjRVUFPJVoQ",
+    "title": "日経平均3万8915円 ― 日本が34年取り戻せなかった1989年",
+    "series": "裏側紙芝居",
+    "hook": "1989年12月29日、日経平均は3万8915円の史上最高値で取引を終えました。この数字を超えるまでにかかったのは34年。",
+    "published": "2026-11-12",
+    "guide": "bubble-history"
+  },
+  {
+    "id": "Ftj1cq0RF18",
+    "url": "https://www.youtube.com/watch?v=Ftj1cq0RF18",
+    "title": "日本初の株式取引所、最初に売られたのは「武士の退職金」だった｜渋沢栄一",
+    "series": "裏側紙芝居",
+    "hook": "1878年に開業した日本最初の株式取引所。最初に売り買いされたのは株ではなく、元武士たちが手放した公債でした。",
+    "published": "2026-11-05",
+    "guide": "shibusawa-rongo-soroban"
+  },
+  {
+    "id": "ygkx-y9z920",
+    "url": "https://www.youtube.com/watch?v=ygkx-y9z920",
+    "title": "江戸は金、大坂は銀 ― 一つの国に「為替相場」があった時代",
+    "series": "裏側紙芝居",
+    "hook": "江戸は金、大坂は銀。江戸時代の日本には、国の中に「為替相場」がありました。そして幕末、その仕組みが金の流出を招きます。",
+    "published": "2026-10-29",
+    "guide": "edo-ryogae-sanka"
+  },
+  {
+    "id": "0EUmM_dzffw",
+    "url": "https://www.youtube.com/watch?v=0EUmM_dzffw",
+    "title": "お金を増やすか、価値を守るか ― 300年前の江戸と今の中央銀行の同じ悩み",
+    "series": "裏側紙芝居",
+    "hook": "小判2枚分の金で小判3枚。元禄の改鋳は、お金の「量」と「価値」をめぐる300年続く議論の始まりでした。",
+    "published": "2026-10-22",
+    "guide": "genroku-recoinage"
+  },
+  {
+    "id": "ketCMesGkas",
+    "url": "https://www.youtube.com/watch?v=ketCMesGkas",
+    "title": "江戸時代の大坂に「世界最初の先物市場」があった｜米で動いた経済の300年",
+    "series": "裏側紙芝居",
+    "hook": "江戸時代の大坂・堂島には、世界最初の組織的な先物市場ともいわれる米市場がありました。",
+    "published": "2026-10-15",
+    "guide": "dojima-rice-exchange"
+  }
+]

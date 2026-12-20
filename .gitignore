@@ -28,3 +28,6 @@ web/.env
 web/.env.production
 web/.env.local
 web/npm-debug.log*
+
+# YouTube 動画一覧のビルド間キャッシュ（deploy-web.yml の actions/cache で引き継ぐ。コミット不要）
+web/src/data/youtube-cache.json

@@ -52,7 +52,9 @@ jobs:
       - name: Restore last market snapshot
         uses: actions/cache@v4
         with:
-          path: web/src/data/market-snapshot.json
+          path: |
+            web/src/data/market-snapshot.json
+            web/src/data/youtube-cache.json
           key: market-snapshot-${{ github.run_id }}
           restore-keys: |
             market-snapshot-

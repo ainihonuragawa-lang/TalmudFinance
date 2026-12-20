@@ -1,0 +1,346 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { guideArticles } from "@/data/guides";
+import { loadFinanceVideos, thumbnailOf, CHANNEL_URL } from "@/lib/youtube";
+
+// ビルドのたびにチャンネルのRSSを読み、お金・金融の動画を集める（src/lib/youtube.ts）。
+const { videos } = await loadFinanceVideos();
+const guideBySlug = new Map(guideArticles.map((g) => [g.slug, g] as const));
+const ymd = (d: string) => d.replace(/-/g, "/");
+
+const series = videos.filter((v) => v.series === "裏側紙芝居");
+const others = videos.filter((v) => v.series !== "裏側紙芝居");
+const pairedCount = videos.filter((v) => v.guide && guideBySlug.has(v.guide)).length;
+
+const siteRoot = (Astro.site ?? new URL("https://talmudfinance.com/")).href;
+const pageUrl = new URL("videos/", siteRoot).href;
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "ホーム", item: siteRoot },
+    { "@type": "ListItem", position: 2, name: "動画で学ぶお金の日本史", item: pageUrl },
+  ],
+};
+---
+
+<Layout
+  title="動画で学ぶお金の日本史 ― 裏側紙芝居と記事の読み合わせ | 賢者の金融市場"
+  description={`運営者のYouTubeチャンネル「AI日本の裏側」のお金・金融の動画${videos.length}本を、対応する記事と組にして紹介します。堂島米市場から1989年のバブルまで、動画で流れをつかみ、記事で数字と出典を確かめる読み方の案内です。`}
+>
+  <article class="policy-page">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a> › <span aria-current="page">動画で学ぶお金の日本史</span></nav>
+    <p class="brand-kicker">動画と記事の読み合わせ</p>
+    <h1>動画で学ぶお金の日本史</h1>
+
+    <p class="videos-lead">
+      このサイトの運営者は、YouTubeチャンネル「<a href={CHANNEL_URL} rel="noopener">AI日本の裏側</a>」も運営しています。
+      チャンネルでは日本史の一場面を短い動画にしていますが、そのうちお金や市場を扱う回は、
+      このサイトの記事とほぼ同じ題材を、別の角度から語っています。
+      このページでは、そうした動画{videos.length}本を、対応する記事と組にして並べました。
+      動画で時代の空気と流れをつかみ、記事で数字・年号・出典を確かめる、という二段構えで読むと理解が深まります。
+    </p>
+
+    <section class="article-section">
+      <h2>動画と記事の分担</h2>
+      <p>
+        同じ題材でも、動画と記事では得意なことが違います。動画は、人物の決断や当時の場面を順に追うので、
+        出来事の前後関係が頭に入りやすい形式です。一方で、数字を一つずつ比べたり、資料に当たったりするのは
+        文字のほうが向いています。記事では、年号や数値をできるだけ一次資料や公的機関の情報で確かめ、
+        参考情報へのリンクを付けています。また、タルムードなど古典の視点から、その出来事を投資の姿勢として
+        読み直す節を設けているのも記事の側の役割です。
+      </p>
+      <div class="table-wrap">
+        <table class="role-table">
+          <caption>動画と記事の役割の違い</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">動画（YouTube）</th><th scope="col">記事（このサイト）</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">向いていること</th><td>人物と場面、出来事の順番をつかむ</td><td>数字・年号を比べ、出典で確かめる</td></tr>
+            <tr><th scope="row">読み方</th><td>通勤時間などに流して見る</td><td>気になった節から拾い読みする</td></tr>
+            <tr><th scope="row">古典の視点</th><td>扱わない回が多い</td><td>タルムードの教えと結び付けて読み直す</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        おすすめは、先に動画を見て「何が起きたのか」をつかみ、そのあと記事で「どれくらいの規模だったのか」
+        「なぜそうなったのか」を確かめる順序です。動画を見る時間がないときは、記事だけでも内容が完結するように書いています。
+      </p>
+    </section>
+
+    {series.length > 0 && (
+      <section class="article-section">
+        <h2>裏側紙芝居「お金の日本史」</h2>
+        <p>
+          「裏側紙芝居」は、紙芝居のような絵と語りで、お金の歴史をたどる解説動画のシリーズです。
+          第一幕「お金の日本史」では、江戸の大坂で米を売り買いした堂島の市場から始まり、元禄の貨幣改鋳、
+          金・銀・銭の三つのお金が並んだ江戸の仕組みと幕末の金の流出、明治に開かれた日本最初の株式取引所、
+          そして1989年のバブルの頂点までを、時代順に追いかけます。
+          どの回も、このサイトに同じ時代を扱った記事があります。
+        </p>
+        <ol class="video-list">
+          {[...series].reverse().map((v, i) => {
+            const g = v.guide ? guideBySlug.get(v.guide) : undefined;
+            return (
+              <li class="video-card">
+                <a class="video-thumb" href={v.url} rel="noopener">
+                  <img src={thumbnailOf(v.id)} alt={`${v.title}のサムネイル`} width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                </a>
+                <div class="video-body">
+                  <p class="video-meta">第{i + 1}回 ・ {ymd(v.published)} 公開</p>
+                  <h3><a href={v.url} rel="noopener">{v.title}</a></h3>
+                  {v.hook && <p class="video-hook">{v.hook}</p>}
+                  {g && (
+                    <div class="video-guide">
+                      <p class="video-guide-label">記事で深く読む</p>
+                      <a href={`/guides/${g.slug}/`}>{g.title}</a>
+                      <p class="muted">{g.description}（{g.readingTime}）</p>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="article-section">
+        <h2>そのほかのお金の動画</h2>
+        <ol class="video-list">
+          {others.map((v) => {
+            const g = v.guide ? guideBySlug.get(v.guide) : undefined;
+            return (
+              <li class="video-card">
+                <a class="video-thumb" href={v.url} rel="noopener">
+                  <img src={thumbnailOf(v.id)} alt={`${v.title}のサムネイル`} width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                </a>
+                <div class="video-body">
+                  <p class="video-meta">{ymd(v.published)} 公開</p>
+                  <h3><a href={v.url} rel="noopener">{v.title}</a></h3>
+                  {v.hook && <p class="video-hook">{v.hook}</p>}
+                  {g && (
+                    <div class="video-guide">
+                      <p class="video-guide-label">記事で深く読む</p>
+                      <a href={`/guides/${g.slug}/`}>{g.title}</a>
+                      <p class="muted">{g.description}（{g.readingTime}）</p>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    <section class="article-section">
+      <h2>動画のあとに読みたい、同じ時代の記事</h2>
+      <p>
+        上の{pairedCount}本と組になっている記事のほかにも、お金の日本史を扱った記事があります。
+        明治の「円」の誕生と金本位制、昭和恐慌と高橋是清、1985年のプラザ合意、1997年の金融危機、
+        1999〜2006年のゼロ金利と量的緩和と、時代順に読み進めると、江戸から現代までのお金の流れが一続きになります。
+      </p>
+      <ul class="era-guides">
+        {["meiji-yen-gold-standard", "takahashi-showa-depression", "plaza-accord-1985", "financial-crisis-1997", "zero-rate-qe-1999-2006"]
+          .map((s) => guideBySlug.get(s))
+          .filter((g) => g !== undefined)
+          .map((g) => (
+            <li><a href={`/guides/${g!.slug}/`}>{g!.title}</a><span class="muted">（{g!.readingTime}）</span></li>
+          ))}
+      </ul>
+    </section>
+
+    <aside class="article-note">
+      <h2>このページについて</h2>
+      <p>
+        動画の一覧は、チャンネルの公開情報から自動で取り込み、新しい回が公開されると追加されます。
+        サムネイル画像はYouTubeから表示しています。チャンネルの動画は、AI技術を活用し資料に基づいて制作されたものです。
+        動画・記事とも、お金の歴史と仕組みを学ぶための情報提供であり、特定の金融商品の売買を勧めるものではありません。
+      </p>
+    </aside>
+
+    <p class="back-link"><a href="/guides/">記事の一覧へ</a></p>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+</Layout>
+
+<style>
+  .breadcrumb {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
+
+  .videos-lead {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 2;
+    margin: 20px 0 8px;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  .role-table {
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 520px;
+    width: 100%;
+  }
+
+  .role-table caption {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .role-table th,
+  .role-table td {
+    border: 1px solid var(--line);
+    line-height: 1.6;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .role-table thead th,
+  .role-table tbody th {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .video-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .video-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    margin-bottom: 18px;
+    padding: 16px;
+  }
+
+  .video-thumb {
+    align-self: start;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    display: block;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .video-thumb img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .video-play {
+    background: rgba(26, 24, 20, 0.72);
+    border-radius: 50%;
+    color: #F3EAD3;
+    font-size: 0.85rem;
+    height: 34px;
+    left: 50%;
+    line-height: 34px;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+  }
+
+  .video-meta {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 0 0 4px;
+  }
+
+  .video-body h3 {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 6px;
+  }
+
+  .video-body h3 a {
+    color: var(--text);
+    font-family: var(--font-serif);
+  }
+
+  .video-hook {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin: 0 0 10px;
+  }
+
+  .video-guide {
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+
+  .video-guide-label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+
+  .video-guide a {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  .video-guide .muted {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin: 4px 0 0;
+  }
+
+  .era-guides {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+
+  .era-guides li {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: var(--radius-sm);
+    line-height: 1.7;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+  }
+
+  .era-guides a {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  @media (max-width: 560px) {
+    .video-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
