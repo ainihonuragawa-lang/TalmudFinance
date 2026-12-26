@@ -56,6 +56,10 @@ const teachingsUrl = new URL("teachings/", siteRoot).href;
 
 const published = "2026-08-07";
 const publishedJp = "2026年8月7日";
+// 内容を更新した教えだけ、最終更新日を差し替える
+const updated = note.updated ?? published;
+const [uy, um, ud] = updated.split("-").map(Number);
+const updatedJp = `${uy}年${um}月${ud}日`;
 
 const articleLd = {
   "@context": "https://schema.org",
@@ -63,7 +67,7 @@ const articleLd = {
   headline: `${teaching.lesson} ― タルムードの教えを読み解く`,
   description: note.description,
   datePublished: published,
-  dateModified: published,
+  dateModified: updated,
   author: { "@type": "Person", name: "AI日本の裏側" },
   publisher: {
     "@type": "Organization",
@@ -102,7 +106,7 @@ const breadcrumbLd = {
     <p class="brand-kicker">タルムードの教え #{teaching.id}</p>
     <h1>{teaching.lesson}</h1>
     <p class="muted teaching-meta">
-      公開 {publishedJp}　/　最終更新 {publishedJp}　/　文・編集: <a href="/about/">AI日本の裏側</a>
+      公開 {publishedJp}　/　最終更新 {updatedJp}　/　文・編集: <a href="/about/">AI日本の裏側</a>
     </p>
 
     <figure class="quote-card">
@@ -129,6 +133,13 @@ const breadcrumbLd = {
       <h2>市場・投資への応用</h2>
       <p>{note.marketApplication}</p>
     </section>
+
+    {(note.extraSections ?? []).map((section) => (
+      <section class="article-section">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((text) => <p>{text}</p>)}
+      </section>
+    ))}
 
     <section class="article-section">
       <h2>誤読しやすい点</h2>
