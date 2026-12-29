@@ -123,7 +123,16 @@ const breadcrumbLd = {
                 </figure>
               ) : block.type === "svg" ? (
                 <figure class="data-figure">
-                  <div class="svg-wrap" set:html={block.svg} />
+                  <div
+                    class="svg-wrap"
+                    tabindex="0"
+                    role="group"
+                    aria-label="図（画面が狭いときは横にスクロールできます）"
+                    set:html={block.svg}
+                  />
+                  {block.svg.includes('viewBox="0 0 640') && (
+                    <p class="scroll-hint" aria-hidden="true">← 図は横にスクロールできます →</p>
+                  )}
                   {block.caption && <figcaption>{block.caption}</figcaption>}
                 </figure>
               ) : block.type === "faq" ? (
@@ -342,6 +351,32 @@ const breadcrumbLd = {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  /* スマホでは図を縮めず、文字が読める大きさのまま横スクロールで見せる
+     （幅380の小さな図はそのまま収まるので対象外） */
+  @media (max-width: 640px) {
+    .data-figure .svg-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-figure :global(svg[viewBox^="0 0 640"]) {
+      width: 680px;
+      max-width: none;
+    }
+
+    .data-figure .scroll-hint {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin: 8px 0 0;
+      text-align: center;
+    }
   }
 
   .data-figure figcaption {
