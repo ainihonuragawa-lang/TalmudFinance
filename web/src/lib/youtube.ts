@@ -40,6 +40,7 @@ const GUIDE_RULES: [RegExp, string][] = [
   [/渋沢|株式取引所/, "shibusawa-rongo-soroban"],
   [/金本位|円の誕生|新貨条例/, "meiji-yen-gold-standard"],
   [/高橋是清|昭和恐慌|金解禁/, "takahashi-showa-depression"],
+  [/預金封鎖|新円|財産税/, "deposit-freeze-1946"],
   [/プラザ合意/, "plaza-accord-1985"],
   [/1997|山一|拓銀|金融危機/, "financial-crisis-1997"],
   [/ゼロ金利|量的緩和/, "zero-rate-qe-1999-2006"],
