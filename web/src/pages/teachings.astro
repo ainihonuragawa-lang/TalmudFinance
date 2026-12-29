@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import TeachingCard from "@/components/TeachingCard.astro";
-import { loadTeachings } from "@/lib/teachings";
+import { getSourceKind, loadTeachings } from "@/lib/teachings";
 import { teachingNotes } from "@/data/teaching-notes";
 
 const collection = await loadTeachings();
@@ -24,12 +24,12 @@ const noteLinks = teachingNotes.map((n) => {
 
 <Layout
   title="教え一覧 - 賢者の金融市場"
-  description="タルムードなどユダヤ古典に由来する100の教えと、その金融・投資的な解釈を一覧で。足るを知る、分散、学び続ける姿勢など。10件には個別の解説ページを用意しています。"
+  description="タルムードやヘブライ語聖書など、出典を示せるユダヤ古典の教えと、お金や市場に向き合う姿勢としての読み方を一覧で。足るを知る、分散、学び続ける姿勢など、個別の解説ページも用意しています。"
   currentTab="teachings"
 >
   <header class="page-header">
     <p class="brand-kicker">古典に学ぶ</p>
-    <h1>タルムードの教え</h1>
+    <h1>ユダヤ古典の教え</h1>
     <p class="page-lead">{teachings.length}件の教え（うち{noteLinks.length}件に解説ページあり）</p>
   </header>
 
@@ -38,7 +38,12 @@ const noteLinks = teachingNotes.map((n) => {
     <p class="notes-intro">
       とくに投資や市場観察と関わりの深い教えについては、現代語での読み解き、市場・投資への応用、
       誤読しやすい点をまとめた個別の解説ページを用意しています。
-      なお、本サイトの訳文は伝統文献の趣旨に基づく意訳です。
+    </p>
+    <p class="notes-intro">
+      出典は、タルムード、その土台となったミシュナー、後代のラビ文献、そしてヘブライ語聖書
+      （箴言・コヘレトの言葉など）に分かれます。同じユダヤの伝統でも成り立ちが違うため、
+      それぞれの教えに文献の種類を示しました。出典の箇所を示せない格言は掲載していません。
+      訳文は原典の趣旨に基づく意訳です。
     </p>
     <ul class="notes-list">
       {noteLinks.map((n) => (
@@ -46,7 +51,7 @@ const noteLinks = teachingNotes.map((n) => {
           <a href={`/teachings/${n.slug}/`}>
             <span class="note-lesson">{n.lesson}</span>
             <span class="note-quote">「{n.teaching}」</span>
-            <span class="note-source">— {n.source}</span>
+            <span class="note-source">— {n.source}（{getSourceKind(n.source)}）</span>
           </a>
         </li>
       ))}

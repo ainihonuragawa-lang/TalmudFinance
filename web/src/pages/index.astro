@@ -1,12 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import TeachingCard from "@/components/TeachingCard.astro";
-import QuoteRow from "@/components/QuoteRow.astro";
-import MarketInsightCard from "@/components/MarketInsightCard.astro";
 import { guides, guideCategories } from "@/data/guides";
 import { teachingNotes } from "@/data/teaching-notes";
-import { loadTeachings, getTodaysTeaching } from "@/lib/teachings";
-import { buildMarketInsight, fetchAll } from "@/lib/market";
+import { getSourceKind, loadTeachings, getTodaysTeaching } from "@/lib/teachings";
 
 const collection = await loadTeachings();
 const teaching = getTodaysTeaching(collection.teachings);
@@ -81,14 +78,6 @@ const featuredTeachings = featuredNoteSlugs.flatMap((slug) => {
     : [];
 });
 
-// ---- 市況（ページ下部）--------------------------------------------------
-const allQuotes = await fetchAll();
-const insight = buildMarketInsight(allQuotes);
-// トップでは代表4銘柄のみ。全銘柄はマーケットページに置く。
-const summarySymbols = ["^N225", "^GSPC", "JPY=X", "^TNX"];
-const summary = summarySymbols
-  .map((s) => allQuotes.find((q) => q.symbol === s))
-  .filter((q): q is NonNullable<typeof q> => q !== undefined);
 ---
 
 <Layout
@@ -100,7 +89,7 @@ const summary = summarySymbols
     <p class="brand-kicker">タルムードに学ぶ</p>
     <h1>賢者の金融市場</h1>
     <p class="brand-subtitle">
-      古代の知恵と市場の数字を並べて読み、相場を落ち着いて学ぶための場所です。
+      古典の言葉とお金の歴史を手がかりに、市場の見方を落ち着いて学ぶ読み物のサイトです。
     </p>
   </header>
 
@@ -108,17 +97,17 @@ const summary = summarySymbols
     <h2>このサイトについて</h2>
     <p>
       「賢者の金融市場」は、古代ユダヤの口伝律法をまとめたタルムードをはじめとする古典の言葉と、
-      日々の市場データを並べて読むための学習サイトです。運営しているのは、金融の資格を持つ専門家ではなく、
+      江戸から現代までのお金の歴史を手がかりに、市場の見方を学ぶ読み物のサイトです。運営しているのは、金融の資格を持つ専門家ではなく、
       一人の個人投資家であり開発者でもある<a href="/about/">「AI日本の裏側」</a>です。
       自分自身が相場を学ぶ過程で、値動きにいちいち反応して疲れてしまう時期を通り、
       数字の背景を落ち着いて眺めるための型が必要だと感じたことが、このサイトの出発点になっています。
     </p>
     <p>
       提供しているものは大きく三つあります。ひとつめは、指数・為替・金利・リスク指標といった数字が
-      何を測っているのかを解説する記事です。ふたつめは、タルムードなどの古典に伝わる100件の教えと、
-      その言葉を市場観察の姿勢として読み替える解説です。みっつめが、学んだ視点を確かめるための
-      市場データの一覧になります。優先順位もこの順番で、データは主役ではなく、
-      記事と教えを確かめるための材料という位置づけにしています。
+      何を測っているのかを解説する記事です。ふたつめは、堂島の米市場や元禄の貨幣改鋳、
+      昭和恐慌、バブル経済といった、日本のお金の歴史をたどる記事です。
+      一部には<a href="/videos/">同じ題材の動画</a>もあります。みっつめが、タルムードやヘブライ語聖書など、
+      出典を示せるユダヤ古典の教え{collection.teachings.length}件と、その言葉を市場観察の姿勢として読み替える解説です。
     </p>
     <p>
       なお本サイトは、学習と情報提供を目的としています。特定の銘柄や金融商品を推奨することはなく、
@@ -158,9 +147,9 @@ const summary = summarySymbols
   </section>
 
   <section class="teachings-section">
-    <h2>タルムードの教えを深く読む</h2>
+    <h2>ユダヤ古典の教えを深く読む</h2>
     <p>
-      サイトには、タルムードなどユダヤ古典に由来する100件の教えを収録しています。
+      サイトには、タルムードやヘブライ語聖書など、出典を示せるユダヤ古典の教えを{collection.teachings.length}件収録しています。
       そのうち市場や投資と関わりの深い{teachingNotes.length}件については、現代語での読み解き、
       市場・投資への応用、そして誤読しやすい点までを掘り下げた個別の解説ページを用意しました。
       教えを標語として消費するのではなく、どこまでが本文の主張で、どこからが現代の読み替えなのかを
@@ -174,11 +163,11 @@ const summary = summarySymbols
       {featuredTeachings.map((t) => (
         <li>
           <a href={`/teachings/${t.slug}/`}>{t.lesson}</a>
-          <span class="muted">「{t.teaching}」— {t.source}</span>
+          <span class="muted">「{t.teaching}」— {t.source}（{getSourceKind(t.source)}）</span>
         </li>
       ))}
     </ul>
-    <p class="teaching-more"><a href="/teachings/">100件の教えをすべて見る</a></p>
+    <p class="teaching-more"><a href="/teachings/">{collection.teachings.length}件の教えをすべて見る</a></p>
   </section>
 
   <section class="start-cta">
@@ -191,30 +180,6 @@ const summary = summarySymbols
       読む順番に迷っている時間は、そのまま学び始めるまでの遅れになります。
     </p>
     <p class="start-link"><a href="/start/">はじめての方へ ― このサイトの歩き方 →</a></p>
-  </section>
-
-  <section class="market-section">
-    <h2 class="section-heading">今日の市場を確かめる</h2>
-    <p class="market-note">
-      ここから下は、記事で学んだ視点を実際の数字で確かめるための参考データです。
-      売買のサインではなく、記事の内容を読み返すきっかけとして眺めてください。
-      大きく動いた指標があった日は、その動きを説明できる記事はどれかを探してみると、
-      学んだことが定着しやすくなります。
-    </p>
-
-    <MarketInsightCard insight={insight} />
-
-    <h3 class="summary-heading">主要指標サマリー</h3>
-    <div class="card">
-      {summary.length === 0 ? (
-        <p class="muted">市場データを取得できませんでした。</p>
-      ) : (
-        summary.map((q) => <QuoteRow quote={q} />)
-      )}
-    </div>
-    <p class="market-more">
-      <a href="/market/">マーケットページで全銘柄を見る</a>
-    </p>
   </section>
 </Layout>
 
@@ -305,8 +270,7 @@ const summary = summarySymbols
   }
 
   .themes-section > h2,
-  .teachings-section > h2,
-  .market-section > h2 {
+  .teachings-section > h2 {
     font-size: 1.5rem;
     color: var(--text);
   }
@@ -427,29 +391,5 @@ const summary = summarySymbols
 
   .start-link {
     font-weight: 600;
-  }
-
-  .market-section {
-    border-top: 1px solid var(--line);
-    margin-top: 48px;
-    padding-top: 32px;
-  }
-
-  .market-note {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.8;
-    margin: 0 0 14px;
-  }
-
-  .summary-heading {
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-  }
-
-  .market-more {
-    font-size: 0.88rem;
-    margin: 0;
-    text-align: right;
   }
 </style>

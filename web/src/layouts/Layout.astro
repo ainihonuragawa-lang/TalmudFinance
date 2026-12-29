@@ -16,7 +16,7 @@ interface Props {
 const {
   title = "賢者の金融市場",
   description =
-    "古代ユダヤ・タルムードの知恵と、日本株・米国株・為替・金利などの市場データを毎日1画面で。落ち着いて相場を学ぶための学習サイトです。",
+    "タルムードなどユダヤ古典の言葉と、お金の歴史を手がかりに、市場の見方を落ち着いて学ぶための読み物のサイトです。",
   currentTab,
   noindex = false,
 } = Astro.props;
@@ -38,7 +38,7 @@ const websiteLd = {
   name: "賢者の金融市場",
   url: siteRoot,
   description:
-    "古代ユダヤ・タルムードの知恵と、日本株・米国株・為替・金利などの市場データを毎日1画面で。落ち着いて相場を学ぶための学習サイトです。",
+    "タルムードなどユダヤ古典の言葉と、お金の歴史を手がかりに、市場の見方を落ち着いて学ぶための読み物のサイトです。",
   inLanguage: "ja",
   publisher: { "@type": "Organization", name: "賢者の金融市場" },
 };
@@ -94,7 +94,7 @@ const organizationLd = {
     </main>
     <footer class="site-footer">
       <div class="footer-brand">賢者の金融市場</div>
-      <p class="footer-tagline">古代の知恵と市場の数字を、落ち着いて読むために。</p>
+      <p class="footer-tagline">古典の言葉とお金の歴史を、落ち着いて読むために。</p>
       <nav aria-label="サイト情報">
         <a href={`${base}about/`}>このサイトについて</a>
         <a href={`${base}guides/`}>市場の読み方</a>

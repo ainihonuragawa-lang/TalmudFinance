@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { guides, guideCategories } from "@/data/guides";
 import { teachingNotes } from "@/data/teaching-notes";
-import { loadTeachings } from "@/lib/teachings";
+import { getSourceKind, loadTeachings } from "@/lib/teachings";
 
 const collection = await loadTeachings();
 const teachingById = new Map(collection.teachings.map((t) => [t.id, t] as const));
@@ -161,20 +161,19 @@ const noteLinks = teachingNotes.flatMap((n) => {
       <h2>このサイトの使い方</h2>
       <p>
         本サイトは、大きく三つの部分でできています。ひとつめは、市場の数字の意味と読み方を扱う
-        <a href="/guides/">記事</a>です。ふたつめは、タルムードなどユダヤ古典に由来する100件の
-        <a href="/teachings/">教え</a>と、そのうち投資と関わりの深いものの解説ページです。
-        みっつめが、学んだ視点を実際の数字で確かめるための
-        <a href="/market/">マーケットページ</a>になります。
+        <a href="/guides/">記事</a>です。ふたつめは、江戸から現代までの出来事をたどる
+        <a href="/videos/">お金の日本史</a>の記事と動画です。みっつめが、出典を示したユダヤ古典の
+        <a href="/teachings/">教え</a>{teachingById.size}件と、そのうち投資と関わりの深いものの解説ページになります。
       </p>
       <p>
-        おすすめの回り方は、記事で見方を身につけ、教えで姿勢を整え、
-        最後にマーケットページの数字で確かめる、という順序です。逆に、数字から入ると、
+        おすすめの回り方は、記事で見方を身につけ、歴史の実例で確かめ、
+        教えで姿勢を整える、という順序です。逆に、日々の数字から入ると、
         値動きの理由を後から探す読み方になりやすく、ニュースの見出しに引っぱられがちになります。
         急ぐ必要はありません。1日に1本ずつ読んでも、2週間ほどで一巡できる分量です。
       </p>
       <p>
         画面下のタブから、いつでも「今日」「記事」「教え」に移動できます。
-        毎日訪れる場合は、トップページの「今日のタルムード」だけを読む日があってもかまいません。
+        毎日訪れる場合は、トップページの「今日の教え」だけを読む日があってもかまいません。
         続けやすさのほうが、一度にたくさん読むことより大切だと考えています。
       </p>
     </section>
@@ -263,7 +262,7 @@ const noteLinks = teachingNotes.flatMap((n) => {
       </p>
       <p>
         教えの使い方としておすすめなのは、判断を下す直前に一つ読むことです。
-        買いたい、売りたいという気持ちが強いときほど、古い言葉が働きます。
+        気持ちが急いているときほど、立ち止まるきっかけになります。
         以下の{noteLinks.length}件には、現代語での読み解き、市場・投資への応用、
         誤読しやすい点をまとめた個別の解説ページがあります。
         なお、本サイトの訳文は伝統文献の趣旨に基づく意訳であり、
@@ -275,13 +274,13 @@ const noteLinks = teachingNotes.flatMap((n) => {
             <a href={`/teachings/${n.slug}/`}>
               <span class="note-lesson">{n.lesson}</span>
               <span class="note-quote">「{n.teaching}」</span>
-              <span class="note-source">— {n.source}</span>
+              <span class="note-source">— {n.source}（{getSourceKind(n.source)}）</span>
             </a>
           </li>
         ))}
       </ul>
       <p class="note-more">
-        <a href="/teachings/">100件の教えをすべて見る</a>
+        <a href="/teachings/">{teachingById.size}件の教えをすべて見る</a>
       </p>
     </section>
 
