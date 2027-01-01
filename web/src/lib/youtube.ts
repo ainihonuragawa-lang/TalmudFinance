@@ -36,6 +36,7 @@ const FINANCE = /裏側紙芝居|お金|金融|株|証券|取引所|為替|相�
 const GUIDE_RULES: [RegExp, string][] = [
   [/堂島|先物|米市場/, "dojima-rice-exchange"],
   [/渡来銭|宋銭|撰銭|永楽通宝/, "toraisen-chinese-coins"],
+  [/徳政|棄捐|札差/, "tokusei-kienrei-debt-relief"],
   [/藩札|山田方谷/, "hansatsu-domain-notes"],
   [/元禄|改鋳|荻原/, "genroku-recoinage"],
   [/三貨|両替|金流出|江戸は金/, "edo-ryogae-sanka"],
